@@ -5,6 +5,11 @@ title: "[ENH] <Please write a descriptive title here>"
 body:
 - type: markdown
   attributes:
+    value: |
+      Make sure that you adhere to the [AI Guidelines](https://docs.fastf1.dev/contributing/ai_policy.html). Write issue descriptions in your own words and never submit fully AI generated issues.
+
+- type: markdown
+  attributes:
     value: >
       Describe the feature or improvement.
 
