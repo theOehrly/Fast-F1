@@ -11,53 +11,7 @@ from fastf1.testing import (
 )
 
 
-# ensure legacy import and access to exceptions
-# removal schedule for v3.10
-
-def test_legacy_import_warns():
-    with pytest.warns(UserWarning,
-                      match="Accessing .* via .* is deprecated"):
-        from fastf1.ergast.interface import ErgastError
-
-    with pytest.warns(UserWarning,
-                      match="Accessing .* via .* is deprecated"):
-        from fastf1.ergast.interface import ErgastJsonError
-
-    with pytest.warns(UserWarning,
-                      match="Accessing .* via .* is deprecated"):
-        from fastf1.ergast.interface import ErgastInvalidRequestError
-
-    with pytest.warns(UserWarning,
-                      match="Accessing .* via .* is deprecated"):
-        from fastf1.core import DataNotLoadedError
-
-    with pytest.warns(UserWarning,
-                      match="Accessing .* via .* is deprecated"):
-        from fastf1.core import NoLapDataError
-
-    with pytest.warns(UserWarning,
-                      match="Accessing .* via .* is deprecated"):
-        from fastf1 import RateLimitExceededError
-
-
-@pytest.mark.parametrize(
-    "module, name",
-    [
-        ("fastf1.ergast.interface", "ErgastError"),
-        ("fastf1.ergast.interface", "ErgastJsonError"),
-        ("fastf1.ergast.interface", "ErgastInvalidRequestError"),
-        ("fastf1.core", "DataNotLoadedError"),
-        ("fastf1.core", "NoLapDataError"),
-        ("fastf1", "RateLimitExceededError"),
-    ]
-)
-def test_legacy_access_warns(module, name):
-    m = importlib.import_module(module)
-    with pytest.warns(UserWarning,
-                      match="Accessing .* via .* is deprecated"):
-        getattr(m, name)
-
-
+# TODO: remove test for InvalidSessionError in v3.11
 def test_deprecated_import_warns():
     with pytest.warns(UserWarning,
                       match="is deprecated and will be removed"):

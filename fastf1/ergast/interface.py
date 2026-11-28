@@ -1,6 +1,5 @@
 import copy
 import json
-import warnings
 from typing import (
     Literal,
     Union
@@ -17,20 +16,6 @@ from fastf1.internals.pandas_base import (
     IsPandas3
 )
 from fastf1.req import Cache
-
-
-# TODO: remove in v3.10
-def __getattr__(name):
-    if name in ("ErgastError",
-                "ErgastJsonError",
-                "ErgastInvalidRequestError"):
-
-        warnings.warn(f"Accessing `{name}` via `{__name__}` is deprecated. "
-                      f"Use `fastf1.exceptions` instead.")
-
-        return getattr(exceptions, name)
-
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 BASE_URL = "https://api.jolpi.ca/ergast/f1"

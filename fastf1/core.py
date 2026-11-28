@@ -39,15 +39,6 @@ from fastf1.mvapi import (
 
 
 def __getattr__(name):
-    # TODO: remove in v3.10
-    if name in ("NoLapDataError",
-                "DataNotLoadedError"):
-
-        warnings.warn(f"Accessing `{name}` via `{__name__}` is deprecated. "
-                      f"Use `fastf1.exceptions` instead.")
-
-        return getattr(exceptions, name)
-
     # TODO: remove in v3.11
     if name == "InvalidSessionError":
         warnings.warn(f"`{name}` is deprecated and will be removed in a "
