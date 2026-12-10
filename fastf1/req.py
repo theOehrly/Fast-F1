@@ -885,7 +885,7 @@ class Cache(metaclass=_MetaCache):
         return path, size
 
     @classmethod
-    def _convert_size(cls, size_bytes: int):  # https://stackoverflow.com/questions/5194057/better-way-to-convert-file-sizes-in-python # noqa: E501
+    def _convert_size(cls, size_bytes: int):
         if size_bytes == 0:
             return "0B"
         size_name = ("B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB")
@@ -895,7 +895,7 @@ class Cache(metaclass=_MetaCache):
         return f"{s} {size_name[i]}"
 
     @classmethod
-    def _get_size(cls, start_path: str = "."):  # https://stackoverflow.com/questions/1392413/calculating-a-directorys-size-using-python # noqa: E501
+    def _get_size(cls, start_path: str = "."):
         total_size = 0
         for dirpath, _dirnames, filenames in os.walk(start_path):
             for f in filenames:

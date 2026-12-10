@@ -1,0 +1,35 @@
+env_list = ["lint", "docs"]
+
+[env_run_base]
+description = "run the test suite with pytest"
+deps = [
+    "-r requirements/dev.txt",
+]
+commands = [
+    ["pytest", { replace = "posargs", default = ["fastf1/tests"], extend = true }]
+    ]
+
+[env.lint]
+description = "run linters"
+skip_install = true
+deps = [
+    "ruff",
+    "isort"
+    ]
+commands = [
+    ["ruff", "check", { replace = "posargs", default = ["."], extend = true }],
+    ["isort", { replace = "posargs", default = ["."], extend = true }]
+    ]
+
+[env.docs]
+description = "build the docs"
+deps = [
+    "-r requirements/doc-build.txt"
+    ]
+allowlist_externals = [
+    "make"
+    ]
+package = "editable"
+commands = [
+    ["make", "-C", "docs/", "html"]
+    ]

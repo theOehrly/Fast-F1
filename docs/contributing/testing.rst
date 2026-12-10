@@ -21,8 +21,14 @@ Requirements
 To run the tests you will need to
 :ref:`set up FastF1 for development <installing_for_devs>`.
 
+Running the tests with tox
+-----------------
 
-Running the tests
+In the **root directory** of your development repository run::
+
+   tox -e py3
+
+Running the tests with pytest
 -----------------
 
 In the **root directory** of your development repository run::
