@@ -4,11 +4,27 @@
 Setting up FastF1 for development
 =====================================
 
+.. _tox-usage:
+
+Using tox
+================================
+
+To facilitate the deployment of python's virtual environment `venv`_, `tox <https://tox.wiki>`_ is used as a wrapper.
+
+To run the test suite with the linters, you simply need to run: ::
+
+    tox -e lint
+
+To build the docs: ::
+
+    tox -e docs
+
 .. _dev-environment:
 
 Creating a dedicated environment
 ================================
-You should set up a dedicated environment to decouple your FastF1
+
+Alternatively, you should set up a dedicated environment to decouple your FastF1
 development from other Python and FastF1 installations on your system.
 Here we use python's virtual environment `venv`_, but you may also use others
 such as conda.
