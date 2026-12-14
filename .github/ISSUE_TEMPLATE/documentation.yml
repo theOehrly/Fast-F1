@@ -1,0 +1,23 @@
+name: Documentation
+description: Report an issue related to the FastF1 documentation.
+title: "[DOC] <Please write a descriptive title here>"
+
+body:
+- type: markdown
+  attributes:
+    value: |
+      Make sure that you adhere to the [AI Guidelines](https://docs.fastf1.dev/contributing/ai_policy.html). Write issue descriptions in your own words and never submit fully AI generated issues.
+
+- type: textarea
+  attributes:
+    label: "Issue with current documentation:"
+    description: >
+      Please make sure to leave a reference to the part of the documentation that you're
+      referring to.
+
+- type: textarea
+  attributes:
+    label: "Idea or request for content:"
+    description: >
+      Please describe as clearly as possible what topics you think are missing
+      from the current documentation.

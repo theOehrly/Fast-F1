@@ -61,7 +61,7 @@ def test_lap_data_loading_position_calculation_first_lap_retired():
            'Position': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0,
                         12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, float('nan')]}
 
-    ref_pos = pd.DataFrame(ref)
+    ref_pos = Laps(ref)
     pd.testing.assert_frame_equal(first_lap_pos, ref_pos)
 
 
@@ -211,6 +211,7 @@ def test_session_results_drivers():
     drivers = session.results.index
     assert "47" in drivers
 
+
 def test_practice_session_results_time_and_position():
     session = fastf1.get_session(2024, "Silverstone", "FP1")
     session.load(telemetry=False, weather=False)
@@ -228,3 +229,12 @@ def test_practice_session_results_time_and_position():
     # results should be sorted by position
     valid = results.dropna(subset=['Position'])
     assert (valid['Position'].diff().dropna() >= 0).all()
+
+
+def test_session_get_circuit_info_no_data(reference_laps_data):
+    # create a test session with an invalid circuit key
+    session, _ = reference_laps_data
+    session._session_info["Meeting"]["Circuit"]["Key"] = 0
+
+    # calling get circuit info must not race and should return None
+    assert session.get_circuit_info() is None

@@ -42,14 +42,11 @@ fi
 # Get a list of all versions based on all versions in the versions
 # subdirectory and find latest numeric version
 VERSIONS=$(ls -1 "_build/html/versions/" 2>/dev/null)
-LATEST_VERSION=""
-for version in $VERSIONS; do
-    if [[ $version =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-        if [[ "$version" > "$LATEST_VERSION" ]]; then
-            LATEST_VERSION=$version
-        fi
-    fi
-done
+LATEST_VERSION=$(
+    printf '%s\n' "$VERSIONS" |
+        grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' |
+        sort -V | tail -n 1
+)
 
 # Copy the contents of the latest version directory to the root directory
 if [ -n "$LATEST_VERSION" ]; then

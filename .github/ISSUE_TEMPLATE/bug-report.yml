@@ -1,6 +1,6 @@
 name: Bug report
 description: Report a bug.
-title: "[BUG] <Please write a descriptive title here>"
+title: "[BUG] <Write a descriptive title here>"
 
 body:
 - type: markdown
@@ -10,6 +10,7 @@ body:
       - Consider if the problem you have is a (suspected) bug. If not, you should open a discussion [here](https://github.com/theOehrly/Fast-F1/discussions) instead.
       - Ensure that you have updated to the latest version of FastF1.
       - Check the issue section to see if there is already an issue discussing your problem.
+      - Make sure that you adhere to the [AI Guidelines](https://docs.fastf1.dev/contributing/ai_policy.html). Write issue descriptions in your own words and never submit fully AI generated issues.
 
 - type: textarea
   attributes:
