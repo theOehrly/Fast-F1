@@ -2,6 +2,7 @@
 Data object for livetiming data
 """
 
+import ast
 import json
 import warnings
 from datetime import timedelta
@@ -158,10 +159,12 @@ class LiveTimingData:
         self._add_to_category(cat, [td, msg])
 
     def _fix_json(self, elem):
-        # fix F1's not json compliant data
-        return elem.replace("'", '"') \
-            .replace("True", "true") \
-            .replace("False", "false")
+        # Recordings may contain Python literals instead of JSON.
+        try:
+            return json.dumps(ast.literal_eval(elem))
+        except (SyntaxError, ValueError, TypeError):
+            # Already valid JSON, or invalid input handled by the caller.
+            return elem
 
     def _add_to_category(self, cat, entry):
         if cat not in self.data:
