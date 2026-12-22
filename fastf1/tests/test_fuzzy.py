@@ -29,6 +29,15 @@ def test_fuzzy_matcher(query, expected):
     assert result == expected
 
 
+@pytest.mark.parametrize("query", ["Red Bull", "Red Bll Ring"])
+def test_fuzzy_matcher_preserves_reference(query):
+    reference = [["Red Bull Ring"], ["Albert Park Circuit"]]
+    original = [row.copy() for row in reference]
+
+    assert fuzzy_matcher(query, reference)[0] == 0
+    assert reference == original
+
+
 def test_fuzzy_matcher_rel_confidence_too_low():
     reference = [
         ["Australia", "Melbourne", "Albert Park Circuit"],

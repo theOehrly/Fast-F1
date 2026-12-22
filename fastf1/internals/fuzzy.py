@@ -59,9 +59,10 @@ def fuzzy_matcher(
     """
     # Preprocess the query and reference strings
     query = query.casefold().replace(" ", "")
-    for i in range(len(reference)):
-        for j in range(len(reference[i])):
-            reference[i][j] = reference[i][j].casefold().replace(" ", "")
+    reference = [
+        [value.casefold().replace(" ", "") for value in feature_strings]
+        for feature_strings in reference
+    ]
 
     # Check for exact substring matches with the individual feature strings
     # first. If there is exactly one reference tuple, where the query is a
