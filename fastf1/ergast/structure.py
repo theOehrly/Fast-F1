@@ -59,7 +59,7 @@ def time_from_ergast(t_str: Any) -> datetime.time | None:
         # empty string
         return None
 
-    res = _time_string_matcher.match(t_str)
+    res = _time_string_matcher.fullmatch(t_str)
 
     if res is None:
         logger.debug(f"Failed to parse timestamp '{t_str}' in Ergast "
