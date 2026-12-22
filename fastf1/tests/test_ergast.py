@@ -131,6 +131,13 @@ def test_time_from_ergast(time_string, expected):
     assert time_from_ergast(time_string) == expected
 
 
+@pytest.mark.parametrize("offset", ["+24:00", "-24:00", "+00:60", "+99:99"])
+def test_time_from_ergast_invalid_timezone(offset, caplog):
+    caplog.set_level(logging.DEBUG)
+    assert time_from_ergast(f"10:30:25{offset}") is None
+    assert "Failed to parse" in caplog.text
+
+
 @pytest.mark.parametrize(
     "time_string",
     (
