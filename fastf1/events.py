@@ -66,6 +66,12 @@ def get_session(
 
     To get a testing session, use :func:`get_testing_session`.
 
+    .. warning:: Fuzzy matching is not guaranteed to return the intended
+        event if the requested event did not take place in that season. You
+        should avoid adding common words like ``"Grand Prix"`` to ``gp``
+        (for example, use ``"Belgium"`` instead of ``"Belgian Grand Prix"``),
+        or pass ``exact_match=True`` when you only want exact matches.
+
     Examples:
 
         Get the second free practice of the first race of 2021 by its session
@@ -184,6 +190,12 @@ def get_event(
     season and gp.
 
     To get a testing event, use :func:`get_testing_event`.
+
+    .. warning:: Fuzzy matching is not guaranteed to return the intended
+        event if the requested event did not take place in that season. You
+        should avoid adding common words like ``"Grand Prix"`` to ``gp``
+        (for example, use ``"Belgium"`` instead of ``"Belgian Grand Prix"``),
+        or pass ``exact_match=True`` when you only want exact matches.
 
     Args:
         year: Championship year
