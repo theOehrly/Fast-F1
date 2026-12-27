@@ -145,5 +145,6 @@ def update(frame):
 # Finally, create the animation. The interval sets the delay between frames
 # in milliseconds. With 0.25 s of lap time per frame and an interval of
 # 50 ms, the laps play back at five times real speed.
-ani = FuncAnimation(fig, update, frames=len(frame_times), interval=50)
+ani = FuncAnimation(fig, update, frames=len(frame_times), interval=50,
+                    blit=True)
 plt.show()

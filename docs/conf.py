@@ -69,6 +69,7 @@ extensions = [
     "sphinx.ext.todo",
     "sphinx.ext.viewcode",
     "sphinx_gallery.gen_gallery",
+    "sphinxcontrib.video",
     "autodocsumm",
     "fastf1.ergast.sphinx",
     "nitpick_ignore_files",  # custom, see docs/extensions
@@ -197,10 +198,17 @@ doctest_global_setup = (
 # -- sphinx gallery configuration --------------------------------------------
 def sphinx_gallery_setup(gallery_conf, fname):  # noqa: ARG001
     import frozen_doc_cache
+    import imageio_ffmpeg
+    import matplotlib
 
     import fastf1.logger
     frozen_doc_cache.enable_doc_cache()
     fastf1.logger.set_log_level("WARNING")
+
+    # use the ffmpeg binary that is bundled with imageio-ffmpeg, so that no
+    # system-wide installation is required for rendering animations
+    matplotlib.rcParams["animation.ffmpeg_path"] = \
+        imageio_ffmpeg.get_ffmpeg_exe()
 
 
 sphinx_gallery_conf = {
@@ -218,7 +226,7 @@ sphinx_gallery_conf = {
     # if an example does not produce an output plot, use the following image
     # as the thumbnail.
     "default_thumb_file": "_static/logo.png",
-    "matplotlib_animations": True,
+    "matplotlib_animations": (True, "mp4"),
 
     # Modules for which function/class level galleries are created. In
     # this case sphinx_gallery and numpy in a tuple of strings.
