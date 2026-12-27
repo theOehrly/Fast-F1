@@ -174,7 +174,7 @@ URLs as well).
   >>> response_frame.columns
   Index(['circuitId', 'circuitUrl', 'circuitName', 'lat', 'long', 'locality',
          'country'],
-        dtype='object')
+        dtype=...)
 
 Also note, that by default all values will automatically be cast to the most
 suitable data type. Ergast itself does provide all values as string, though.

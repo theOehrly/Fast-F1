@@ -210,7 +210,7 @@ the data that is available in the event schedule can be found in
          'Session3', 'Session3Date', 'Session3DateUtc', 'Session4',
          'Session4Date', 'Session4DateUtc', 'Session5', 'Session5Date',
          'Session5DateUtc', 'F1ApiSupport'],
-        dtype='object')
+        dtype=...)
 
 The event schedule provides methods for selecting specific events:
 
@@ -269,7 +269,7 @@ there are:
          'TeamColor', 'TeamId', 'FirstName', 'LastName', 'FullName',
          'HeadshotUrl', 'CountryCode', 'Position', 'ClassifiedPosition',
          'GridPosition', 'Q1', 'Q2', 'Q3', 'Time', 'Status', 'Points', 'Laps'],
-        dtype='object')
+        dtype=...)
 
 As an example, let's display the top ten drivers and their
 respective Q3 times. The results are sorted by finishing position, therefore,
@@ -327,7 +327,7 @@ The following data columns are available:
          'Compound', 'TyreLife', 'FreshTyre', 'Team', 'LapStartTime',
          'LapStartDate', 'TrackStatus', 'Position', 'Deleted', 'DeletedReason',
          'FastF1Generated', 'IsAccurate'],
-        dtype='object')
+        dtype=...)
 
 A detailed explanation for all these columns can be found in the
 documentation of the :class:`~fastf1.core.Laps` class.
