@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   check-ai-disclosure:
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Check for AI Disclosure

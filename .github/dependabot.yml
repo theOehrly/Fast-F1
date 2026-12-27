@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Only GitHub Actions are updated automatically. Python dependencies are
+  # intentionally not listed here.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "CI"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
