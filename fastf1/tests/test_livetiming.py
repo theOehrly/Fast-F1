@@ -1,3 +1,4 @@
+import json
 import os
 from unittest.mock import patch
 
@@ -45,6 +46,32 @@ def test_duplicate_removal(tmpdir):
 
     livedata = LiveTimingData(tmpfile, tmpfile2)
     assert len(livedata.get('TimingAppData')) == 1
+
+
+@pytest.mark.parametrize("serialize", [repr, json.dumps])
+def test_recording_preserves_message_values(tmp_path, serialize):
+    message = {
+        "Message": "O'Connor said \"True or False\"",
+        "Enabled": True,
+        "Disabled": False,
+        "Missing": None,
+    }
+    recording = tmp_path / "recording.txt"
+    recording.write_text(serialize([
+        "RaceControlMessages", message, "2021-03-27T12:00:32.086Z"
+    ]) + "\n")
+
+    livedata = LiveTimingData(recording)
+    assert livedata.get("RaceControlMessages")[0][1] == message
+    assert livedata.errorcount == 0
+
+
+@pytest.mark.parametrize("line", ["not a recording", "['incomplete'"])
+def test_invalid_recording_line_is_counted(line):
+    livedata = LiveTimingData()
+    livedata._parse_line(line)
+    assert livedata.errorcount == 1
+    assert livedata.data == {}
 
 
 def _get_connection_options(client):
