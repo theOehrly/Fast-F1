@@ -15,7 +15,7 @@ jobs:
           mkdir -p docs/_build/html
 
       - name: Checkout documentation build from external repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         # skip for pull requests (no access to secret + unversioned build is sufficient)
         with:
           repository: theOehrly/fastf1-doc-build-output
@@ -23,7 +23,7 @@ jobs:
           token: ${{ secrets.GH_PAT_DOC_BUILD_REPO }}
   
       - name: Upload docs as artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs/_build/html/
 
@@ -49,4 +49,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4 # or specific "vX.X.X" version tag for this action
+        uses: actions/deploy-pages@v5 # or specific "vX.X.X" version tag for this action

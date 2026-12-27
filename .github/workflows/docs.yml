@@ -57,12 +57,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0  # fetch the complete repo history (for setuptools-scm)
 
       - name: Setup python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: "pip"
@@ -103,7 +103,7 @@ jobs:
           mkdir -p docs/_build/html
 
       - name: Checkout currently deployed build output from external repo to build directory
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         # skip for pull requests (no access to secret + unversioned build is sufficient)
         if: (!inputs.test-build) && ((github.event_name == 'release') || (github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch'))
         with:
@@ -128,14 +128,14 @@ jobs:
           fi
 
       - name: Upload docs as artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs/_build/html/
 
       - name: Push build changes to external repo
         # If this was either a release, run manually with publish=true or a push to main
         if: (!inputs.test-build) && ((github.event_name == 'release') || (github.ref == 'refs/heads/main') || inputs.publish)
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@v11
         with:
           cwd: "docs/_build/html"
           add: "."
@@ -167,6 +167,6 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4 # or specific "vX.X.X" version tag for this action
+        uses: actions/deploy-pages@v5 # or specific "vX.X.X" version tag for this action
 
 
