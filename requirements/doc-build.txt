@@ -1,5 +1,6 @@
 autodocsumm>=0.2.10  # support for sphinx v6
 pydata-sphinx-theme<0.17.0
+imageio-ffmpeg  # bundled ffmpeg, for rendering animations
 kaleido
 plotly
 seaborn>0.13.0
@@ -7,3 +8,4 @@ sphinx-autodoc-typehints
 sphinx-gallery>=0.10.0
 sphinx-notfound-page
 sphinx<9.0.0
+sphinxcontrib-video
