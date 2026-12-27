@@ -45,6 +45,13 @@ def test_fuzzy_matcher_rel_confidence_too_low():
         fuzzy_matcher("Australa", reference, rel_confidence=0.3)
 
 
+@pytest.mark.parametrize("reference", [[["Australia"]],
+                                       [["Australia"], ["XYZ"]]])
+def test_relative_confidence_without_competing_score(reference):
+    assert fuzzy_matcher("Australian GP", reference,
+                         rel_confidence=0.3) == (0, False)
+
+
 def test_fuzzy_matcher_abs_confidence_too_low():
     reference = [
         ["Australia", "Melbourne", "Albert Park Circuit"],
