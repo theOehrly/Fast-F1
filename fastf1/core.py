@@ -22,6 +22,7 @@ from fastf1 import (
     ergast,
     exceptions
 )
+from fastf1.internals.known_data_issues import find_known_data_issues
 from fastf1.internals.pandas_base import (
     BaseDataFrame,
     BaseSeries
@@ -1421,6 +1422,17 @@ class Session:
                      f"{self.event['EventName']} - {self.name}"
                      f" [v{fastf1.__version__}]")
 
+        if livedata is None:
+            # the known issues only concern the data that is provided by the
+            # API, not the user's own recordings
+            selected = {"laps": laps, "telemetry": telemetry,
+                        "weather": weather, "messages": messages}
+            for known_issue in find_known_data_issues(
+                    self.event.year, self.event["EventName"], self.name,
+                    [name for name, load in selected.items() if load]
+            ):
+                _logger.warning(known_issue)
+
         self._load_session_info(livedata=livedata)
         self._load_drivers_results(livedata=livedata)
 
@@ -2651,7 +2663,8 @@ class Session:
             else:
                 _logger.warning("No result data for this session available on "
                                 "Ergast! (This is expected for recent "
-                                "sessions)")
+                                "sessions and for many qualifying sessions "
+                                "before 2003)")
             return None
 
         data = response.content[0]
