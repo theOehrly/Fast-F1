@@ -1,3 +1,24 @@
+What's new in v3.11.0
+---------------------
+
+(in development)
+
+
+Bug Fixes
+^^^^^^^^^
+
+- Fixed missing and incorrect values returned by ``fastf1.legacy.inject_driver_ahead``
+  for races and sprints. Since v3.1.4, drivers were incorrectly treated as being
+  in the pits until after their first pit stop.
+
+
+Deprecations
+^^^^^^^^^^^^
+
+- ``fastf1.legacy.inject_driver_ahead`` is deprecated and will be removed in a
+  future release. Use ``fastf1.core.Telemetry.add_driver_ahead`` instead.
+
+
 What's new in v3.10.0
 ---------------------
 
