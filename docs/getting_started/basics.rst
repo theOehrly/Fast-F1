@@ -131,21 +131,33 @@ you are looking for.
   >>> event['EventName']
   'Spanish Grand Prix'
 
-But be aware that this does not always work. Sometimes another name just
-matches the provided string better. For example, what we actually want is the
-'Emilia Romagna Grand Prix' but we get the 'Belgian Grand Prix' if we don't
-specify the name fully and/or correct enough. Why? Because FastF1 is not a
-proper intelligent search engine. So check your results.
+But be aware that this does not always work. FastF1 is not a proper
+intelligent search engine. Therefore, short or ambiguous names may raise
+:class:`~fastf1.exceptions.FuzzyMatchError` if no match can be found
+with sufficient confidence.
 
   >>> event = fastf1.get_event(2021, 'Emilian')
-  >>> event['EventName']
-  'Belgian Grand Prix'
+  Traceback (most recent call last):
+  ...
+  fastf1.exceptions.FuzzyMatchError: Found no match for 'emilian' with sufficient relative confidence
+
 
 We need to be a bit more precise here.
 
   >>> event = fastf1.get_event(2021, 'Emilia Romagna')
   >>> event['EventName']
   'Emilia Romagna Grand Prix'
+
+If you want to make sure that you get the correct event, you can disable fuzzy
+matching by setting ``exact_match=True``. The provided name then needs to
+match the event name exactly (this is not case-sensitive). If no exact match
+is found, a :class:`KeyError` is raised instead.
+
+  >>> event = fastf1.get_event(2021, 'Emilia Romagna Grand Prix', exact_match=True)
+  >>> event['EventName']
+  'Emilia Romagna Grand Prix'
+
+:func:`fastf1.get_session` supports ``exact_match`` as well.
 
 Events and sessions can also be loaded by their country or location.
 
@@ -290,13 +302,13 @@ as :class:`~fastf1.core.Laps` object which again is a subclass of a
   >>> session.laps
                         Time Driver  ... FastF1Generated IsAccurate
   0   0 days 00:17:35.479000    GAS  ...           False      False
-  1   0 days 00:27:42.702000    GAS  ...           False      False
-  2   0 days 00:30:15.038000    GAS  ...           False      False
-  3   0 days 00:31:46.936000    GAS  ...           False       True
-  4   0 days 00:34:20.695000    GAS  ...           False      False
+  1   0 days 00:27:41.560000    GAS  ...           False      False
+  2   0 days 00:30:14.988000    GAS  ...           False      False
+  3   0 days 00:31:46.886000    GAS  ...           False       True
+  4   0 days 00:34:20.695000    GAS  ...           False       True
   ..                     ...    ...  ...             ...        ...
   265 0 days 00:54:22.881000    GIO  ...           False       True
-  266 0 days 01:00:32.369000    GIO  ...           False      False
+  266 0 days 01:00:31.658000    GIO  ...           False      False
   267 0 days 01:03:24.940000    GIO  ...           False      False
   268 0 days 01:04:56.753000    GIO  ...           False       True
   269 0 days 01:06:42.885000    GIO  ...           False      False
