@@ -1,6 +1,10 @@
 """
 This module contains the legacy implementation for calculating distance to driver ahead.
 
+.. deprecated:: 3.11.0
+    :func:`inject_driver_ahead` is deprecated and will be removed in a future
+    release. Use :func:`fastf1.core.Telemetry.add_driver_ahead` instead.
+
 :func:`inject_driver_ahead` adds 'DriverAhead' and 'DistanceToDriverAhead' to the position data for all laps of all
 drivers. This functionality has been replaced with :func:`fastf1.core.Telemetry.add_driver_ahead`.
 The new implementation provides smoother and more accurate results. Additionally, it can be applied to arbitrary slices
@@ -49,6 +53,8 @@ versions can be used.
     plt.legend()
     plt.show()
 """
+
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -194,6 +200,12 @@ def _make_trajectory(session, ref_lap):
             laps = session.laps.pick_drivers(driver_number)
             in_pit = True
             times = [[], []]
+            if not laps.empty and pd.isnull(laps.iloc[0]['PitOutTime']):
+                # In races, the first lap only has a PitOutTime if the car
+                # starts from the pit lane. All other cars start on the grid
+                # and are on track from the beginning of their first lap.
+                times[0].append(laps.iloc[0]['LapStartTime'])
+                in_pit = False
             for lap_index in laps.index:
                 lap = laps.loc[lap_index]
                 if not pd.isnull(lap['PitInTime']) and not in_pit:
@@ -253,6 +265,10 @@ def _make_trajectory(session, ref_lap):
 def inject_driver_ahead(session):
     """Add 'DistanceToDriverAhead' and 'DriverAhead' column to position data of all drivers in session.
 
+    .. deprecated:: 3.11.0
+        inject_driver_ahead is deprecated and will be removed in a future
+        release. Use :func:`fastf1.core.Telemetry.add_driver_ahead` instead.
+
     Args:
         session: :class:`fastf1.core.Session`
 
@@ -261,6 +277,11 @@ def inject_driver_ahead(session):
         :any:`fastf1.core.Session.pos_data` but with 'DriverAhead' and 'DistanceToDriverAhead' columns added
         to each drivers telemetry.
     """
+    # TODO: remove in v3.13
+    warnings.warn("`fastf1.legacy.inject_driver_ahead` is deprecated and will "
+                  "be removed in a future release. Use "
+                  "`fastf1.core.Telemetry.add_driver_ahead` instead.",
+                  FutureWarning, stacklevel=2)
 
     ref_lap = _get_reference_lap(session)
 
