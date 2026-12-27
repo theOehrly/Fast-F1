@@ -79,14 +79,14 @@ def time_from_ergast(t_str: Any) -> datetime.time | None:
     else:
         microsecond = 0
 
-    if res[5] == "Z":
-        tzinfo = datetime.timezone.utc
-    elif res[5]:
-        tzinfo = datetime.datetime.strptime(res[5], "%z").tzinfo
-    else:
-        tzinfo = None
-
     try:
+        if res[5] == "Z":
+            tzinfo = datetime.timezone.utc
+        elif res[5]:
+            tzinfo = datetime.datetime.strptime(res[5], "%z").tzinfo
+        else:
+            tzinfo = None
+
         return datetime.time(hour=hour, minute=minute, second=second,
                              microsecond=microsecond, tzinfo=tzinfo)
     except ValueError:
