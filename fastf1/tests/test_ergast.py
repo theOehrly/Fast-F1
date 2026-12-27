@@ -136,6 +136,12 @@ def test_time_from_ergast(time_string, expected):
     (
         "huh?",
         "10:30:75",
+        "10:30:25garbage",
+        "10:30:25Zjunk",
+        "10:30:25+00:00junk",
+        "10:30:25\n",
+        "10:30:25.1234567",
+        "10:30:25:12",
         None
     )
 )
