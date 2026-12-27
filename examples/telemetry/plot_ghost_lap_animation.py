@@ -21,12 +21,10 @@ fastf1.plotting.setup_mpl(mpl_timedelta_support=True, color_scheme="fastf1")
 
 ##############################################################################
 # Load the session and pick the fastest lap of each driver.
-# At the 2023 Hungarian Grand Prix, Hamilton took pole position by just
-# 0.003 seconds ahead of Verstappen.
-session = fastf1.get_session(2023, "Hungary", "Q")
+session = fastf1.get_session(2025, "China", "Q")
 session.load(weather=False, messages=False)
 
-drivers = ("HAM", "VER")
+drivers = ("PIA", "LEC")
 laps = {drv: session.laps.pick_drivers(drv).pick_fastest()
         for drv in drivers}
 
@@ -52,8 +50,8 @@ track_angle = circuit_info.rotation / 180 * np.pi
 # common time axis. Each animation frame then shows where each car was at
 # the same point in time since the start of its lap.
 #
-# We also keep the distance driven, so we can show how far apart the two
-# cars are on track.
+# We also keep the approximate distance driven. It is needed in the next step,
+# where we calculate how far apart the two cars are on track.
 frame_step = 0.25  # seconds of lap time per animation frame
 
 lap_times = {drv: lap["LapTime"].total_seconds()
@@ -80,7 +78,7 @@ for drv, lap in laps.items():
 # Draw the static parts of the plot: the track outline and the legend.
 # The car markers and the info text are created empty and are updated in
 # every frame of the animation.
-fig, ax = plt.subplots(figsize=(8, 6))
+fig, ax = plt.subplots(figsize=(8, 6), dpi=90)
 # leave room for the title and info text above and the legend below the map
 fig.subplots_adjust(top=0.82, bottom=0.08)
 
@@ -92,18 +90,20 @@ ax.plot(track[:, 0], track[:, 1], color="grey", linewidth=6, alpha=0.5,
         zorder=0)
 
 # The cars are often only a few metres apart, so the markers overlap.
-# The driver who is ahead is drawn 20% larger and below the other marker,
-# so that both stay visible and overtakes are easy to spot.
-marker_size = 12
-leader_size = marker_size * 1.2
+# One marker is drawn slightly larger and below the other marker,
+# so that both stay visible.
+marker_sizes = (12, 16)
+zorders = (3, 2)
 
 markers = {}
-for drv in drivers:
+for i, drv in enumerate(drivers):
     color = fastf1.plotting.get_driver_color(drv, session=session)
     lap_time_str = strftimedelta(laps[drv]["LapTime"], "%m:%s.%ms")
-    markers[drv], = ax.plot([], [], "o", markersize=marker_size, color=color,
+    markers[drv], = ax.plot([], [], "o", markersize=marker_sizes[i],
+                            color=color,
                             markeredgecolor="white",
-                            label=f"{drv}  {lap_time_str}")
+                            label=f"{drv}  {lap_time_str}",
+                            zorder=zorders[i])
 
 ax.set_title(f"{session.event['EventName']} {session.event.year} "
              f"- Qualifying\nFastest laps: {drivers[0]} vs {drivers[1]}",
@@ -120,12 +120,13 @@ ax.legend(loc="upper center", bbox_to_anchor=(0.5, 0), ncol=2,
 ax.set_aspect("equal")
 ax.set_xticks([])
 ax.set_yticks([])
+# sphinx_gallery_defer_figures
 
 
 ##############################################################################
 # The update function is called once per frame. It moves both car markers to
-# their interpolated position, enlarges the marker of the driver who is
-# ahead and shows the lap time and the gap on track between the two cars.
+# their interpolated position, and shows the lap time and the gap on track
+# between the two cars.
 def update(frame):
     gap = distances[drivers[0]][frame] - distances[drivers[1]][frame]
     leader = drivers[0] if gap >= 0 else drivers[1]
@@ -133,16 +134,11 @@ def update(frame):
     for drv in drivers:
         markers[drv].set_data([positions[drv][frame, 0]],
                               [positions[drv][frame, 1]])
-        if drv == leader:
-            markers[drv].set_markersize(leader_size)
-            markers[drv].set_zorder(2)
-        else:
-            markers[drv].set_markersize(marker_size)
-            markers[drv].set_zorder(3)
 
     info_text.set_text(f"Lap time: {frame_times[frame]:5.1f} s   |   "
                        f"{leader} ahead by {abs(gap):3.0f} m")
     return (*markers.values(), info_text)
+# sphinx_gallery_defer_figures
 
 
 ##############################################################################
