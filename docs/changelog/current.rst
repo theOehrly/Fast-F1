@@ -9,7 +9,7 @@ Bug Fixes
 
 - Fixed missing and incorrect values returned by ``fastf1.legacy.inject_driver_ahead``
   for races and sprints. Since v3.1.4, drivers were incorrectly treated as being
-  in the pits until after their first pit stop.
+  in the pits until after their first pit stop. (#1021)
 
 
 Deprecations
