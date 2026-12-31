@@ -91,3 +91,15 @@ def test_relative_confidence_only_between_elements():
     assert fuzzy_matcher("Australian GP", reference) == (0, False)
     assert fuzzy_matcher(
         "Australian GP", reference, rel_confidence=0.3) == (0, False)
+
+
+def test_fuzzy_matcher_single_element_reference_with_rel_confidence():
+    reference = [["Australia", "Melbourne", "Albert Park Circuit"]]
+    res = fuzzy_matcher("Australa", reference, rel_confidence=0.3)
+    assert res == (0, False)
+
+
+def test_fuzzy_matcher_zero_second_best_ratio_no_divide_by_zero(recwarn):
+    reference = [["abc"], ["xyz"]]
+    assert fuzzy_matcher("abd", reference, rel_confidence=0.3) == (0, False)
+    assert not any("divide by zero" in str(w.message) for w in recwarn)
