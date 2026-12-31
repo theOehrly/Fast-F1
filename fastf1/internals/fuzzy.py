@@ -113,12 +113,15 @@ def fuzzy_matcher(
         raise FuzzyMatchError(f"Found no match for '{query}' with sufficient "
                               f"absolute confidence")
 
-    if rel_confidence and (max_ratio / np.partition(max_row_ratios, -2)[-2]
-                           < (1 + rel_confidence)):
-        # max ratio divided by second-largest ratio is less
-        # than 1 + rel_confidence
-        raise FuzzyMatchError(f"Found no match for '{query}' with sufficient "
-                              f"relative confidence")
+    if rel_confidence and len(max_row_ratios) >= 2:
+        second_max = np.partition(max_row_ratios, -2)[-2]
+        if second_max > 0 and (max_ratio / second_max) < (1 + rel_confidence):
+            # max ratio divided by second-largest ratio is less
+            # than 1 + rel_confidence
+            raise FuzzyMatchError(
+                f"Found no match for '{query}' with sufficient "
+                f"relative confidence"
+            )
 
     # return index as inaccurate match
     return max_index, False
